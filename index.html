@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Fish Check ? GSCFPC Management System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="toasts"></div>
+
+<!-- ================= LOGIN ================= -->
+<div id="login">
+  <div class="login-card">
+    <div class="login-brand">
+      <div><div class="logo">🐟 Fish Check</div></div>
+      <h1>Integrated Fish Quality, Inventory, Sales &amp; Profitability System</h1>
+      <p>General Santos City Fish Port Complex — a unified procurement, inspection, ledger, and executive decision platform with role-based access and a real-time coordination hub.</p>
+      <div class="brand-pills">
+        <span>🛒 Supply Tracking</span><span>🤖 AI Quality Checker</span><span>💰 Profitability</span><span>💬 Live Chat</span><span>📊 Decision Support</span>
+      </div>
+    </div>
+    <div class="login-form">
+      <h2>Port Operations Portal</h2>
+      <p class="sub">Sign in with your Employee ID and password (RBAC secured).</p>
+      <div class="field"><label>Employee ID</label><input id="lg-id" placeholder="e.g. EMP-001" autocomplete="off"/></div>
+      <div class="field"><label>Password</label><input id="lg-pw" type="password" placeholder="••••••••"/></div>
+      <button class="btn block" onclick="doLogin()">Sign In →</button>
+      <div class="err" id="lg-err"></div>
+      <div class="demo">
+        <div class="dhead">Demo Accounts</div>
+        <table>
+          <tr><td><span class="mono">EMP-001</span></td><td>Owner</td><td><small>owner123</small></td><td><button class="btn ghost sm" onclick="fill('EMP-001','owner123')">Use</button></td></tr>
+          <tr><td><span class="mono">EMP-002</span></td><td>Buyer</td><td><small>buyer123</small></td><td><button class="btn ghost sm" onclick="fill('EMP-002','buyer123')">Use</button></td></tr>
+          <tr><td><span class="mono">EMP-003</span></td><td>Classifier</td><td><small>class123</small></td><td><button class="btn ghost sm" onclick="fill('EMP-003','class123')">Use</button></td></tr>
+          <tr><td><span class="mono">EMP-004</span></td><td>Checker</td><td><small>check123</small></td><td><button class="btn ghost sm" onclick="fill('EMP-004','check123')">Use</button></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div id="app">
+  <div class="sidebar">
+    <div class="side-brand">
+      <div class="logo">🐟</div>
+      <div><div class="t">Fish Check</div><div class="st">GSCFPC</div></div>
+    </div>
+    <div class="side-role"><span>Operating as</span><span class="role-badge" id="sideRole"></span></div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <div class="user-chip">
+        <div class="avatar" id="sideAv">?</div>
+        <div><div class="nm" id="sideName"></div><div class="rl" id="sideId"></div></div>
+      </div>
+      <button class="link-mini" onclick="logout()">⇦ Sign out</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div><div class="ttl" id="pgTitle"></div><div class="sub" id="pgSub"></div></div>
+      <div class="sp"></div>
+      <div class="date" id="topDate"></div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+  <script src="script.js"><\/script>
+</body>
+</html>
